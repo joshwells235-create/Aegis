@@ -1,21 +1,31 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
 :root {
-  --bg-primary: #1a1a2e;
-  --bg-secondary: #16213e;
-  --bg-card: #1f2b47;
-  --bg-input: #0f1a30;
-  --accent: #c9a84c;
-  --accent-hover: #dbb85c;
-  --accent-dim: #8a6d2b;
-  --text-primary: #e8e0d0;
-  --text-secondary: #9a917e;
-  --text-muted: #6b6459;
-  --border: #2a3550;
-  --danger: #c0392b;
-  --danger-hover: #e74c3c;
-  --success: #27ae60;
-  --shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  --bg-primary: #f5f7fa;
+  --bg-secondary: #ffffff;
+  --bg-card: #ffffff;
+  --bg-input: #f8f9fb;
+  --bg-sidebar: #1e293b;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-light: rgba(37, 99, 235, 0.1);
+  --accent-dim: #3b82f6;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+  --text-on-dark: #f1f5f9;
+  --border: #e2e8f0;
+  --danger: #dc2626;
+  --danger-hover: #ef4444;
+  --success: #16a34a;
+  --success-light: rgba(22, 163, 74, 0.1);
+  --warning: #f59e0b;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --hero-gradient: linear-gradient(135deg, #1e1b4b, #312e81, #1e3a5f);
+  --radius: 8px;
+  --radius-lg: 12px;
 }
 
 * {
@@ -25,18 +35,19 @@
 }
 
 body {
-  font-family: 'Crimson Text', serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   background: var(--bg-primary);
   color: var(--text-primary);
   min-height: 100vh;
-  font-size: 18px;
+  font-size: 15px;
   line-height: 1.6;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Cinzel', serif;
-  color: var(--accent);
-  letter-spacing: 0.5px;
+  font-family: 'Inter', sans-serif;
+  color: var(--text-primary);
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 a {
@@ -49,27 +60,28 @@ a:hover {
 }
 
 button {
-  font-family: 'Cinzel', serif;
+  font-family: 'Inter', sans-serif;
   cursor: pointer;
   border: none;
   transition: all 0.2s;
 }
 
 input, textarea, select {
-  font-family: 'Crimson Text', serif;
-  font-size: 18px;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
   background: var(--bg-input);
   color: var(--text-primary);
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: var(--radius);
   padding: 10px 14px;
   width: 100%;
-  transition: border-color 0.2s;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 input:focus, textarea:focus, select:focus {
   outline: none;
   border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-light);
 }
 
 textarea {
@@ -79,22 +91,22 @@ textarea {
 
 ::selection {
   background: var(--accent);
-  color: var(--bg-primary);
+  color: white;
 }
 
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg-primary);
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
   background: var(--border);
-  border-radius: 4px;
+  border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-dim);
+  background: var(--text-muted);
 }

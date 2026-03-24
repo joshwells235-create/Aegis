@@ -1,8 +1,9 @@
+/* Shared page styles */
 .filters-bar {
-  margin-bottom: 28px;
+  margin-bottom: 24px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 .search-input {
@@ -16,24 +17,24 @@
 }
 
 .filter-tag {
-  background: transparent;
+  background: white;
   border: 1px solid var(--border);
   color: var(--text-secondary);
-  padding: 5px 14px;
-  border-radius: 16px;
+  padding: 6px 14px;
+  border-radius: 20px;
   font-size: 0.8rem;
-  font-family: 'Cinzel', serif;
+  font-weight: 500;
 }
 
 .filter-tag:hover {
-  border-color: var(--accent-dim);
-  color: var(--text-primary);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .filter-tag.active {
   background: var(--accent);
   border-color: var(--accent);
-  color: var(--bg-primary);
+  color: white;
 }
 
 .card-grid {
@@ -44,25 +45,25 @@
 
 .card-category {
   display: inline-block;
-  background: rgba(201, 168, 76, 0.15);
+  background: var(--accent-light);
   color: var(--accent);
   padding: 2px 10px;
   border-radius: 12px;
   font-size: 0.75rem;
-  font-family: 'Cinzel', serif;
-  letter-spacing: 0.5px;
+  font-weight: 600;
   margin-bottom: 8px;
 }
 
 .card-title {
-  font-size: 1.15rem;
-  margin-bottom: 8px;
+  font-size: 1.05rem;
+  margin-bottom: 6px;
   color: var(--text-primary);
+  font-weight: 600;
 }
 
 .card-summary {
   color: var(--text-secondary);
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   line-height: 1.5;
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -77,10 +78,10 @@
   margin-top: 10px;
 }
 
-.card-location {
+.card-meta {
   color: var(--text-muted);
-  font-size: 0.9rem;
-  margin-bottom: 8px;
+  font-size: 0.85rem;
+  margin-bottom: 6px;
 }
 
 .empty-state {
@@ -90,78 +91,16 @@
 }
 
 .empty-state p {
-  font-size: 1.1rem;
-}
-
-/* NPC specific */
-.npc-card-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 8px;
-}
-
-.dead-badge {
-  background: var(--danger);
-  color: white;
-  padding: 2px 8px;
-  border-radius: 10px;
-  font-size: 0.7rem;
-  font-family: 'Cinzel', serif;
-  white-space: nowrap;
-}
-
-.npc-meta {
-  display: flex;
-  gap: 8px;
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  margin-bottom: 6px;
-}
-
-.npc-meta span::after {
-  content: ' \00b7';
-  margin-left: 8px;
-  color: var(--border);
-}
-
-.npc-meta span:last-child::after {
-  display: none;
-}
-
-.npc-badges {
-  display: flex;
-  gap: 8px;
-  margin-top: 10px;
-}
-
-.attitude-badge {
-  padding: 2px 10px;
-  border-radius: 10px;
-  font-size: 0.75rem;
-  font-family: 'Cinzel', serif;
-}
-
-.attitude-friendly { background: rgba(39, 174, 96, 0.2); color: #27ae60; }
-.attitude-neutral { background: rgba(241, 196, 15, 0.2); color: #f1c40f; }
-.attitude-hostile { background: rgba(192, 57, 43, 0.2); color: #e74c3c; }
-.attitude-unknown { background: rgba(127, 140, 141, 0.2); color: #95a5a6; }
-
-.alignment-badge {
-  padding: 2px 10px;
-  border-radius: 10px;
-  font-size: 0.75rem;
-  font-family: 'Cinzel', serif;
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--text-muted);
+  font-size: 1rem;
 }
 
 /* Detail pages */
 .detail-content {
   background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   padding: 32px;
+  box-shadow: var(--shadow);
 }
 
 .detail-meta {
@@ -174,13 +113,12 @@
 
 .detail-date {
   color: var(--text-muted);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
 }
 
 .detail-summary {
-  font-size: 1.1rem;
+  font-size: 1rem;
   color: var(--text-secondary);
-  font-style: italic;
   margin-bottom: 20px;
   padding-bottom: 20px;
   border-bottom: 1px solid var(--border);
@@ -188,6 +126,7 @@
 
 .detail-body {
   line-height: 1.8;
+  color: var(--text-primary);
 }
 
 .detail-body p {
@@ -197,8 +136,9 @@
 .detail-form {
   background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   padding: 32px;
+  box-shadow: var(--shadow);
 }
 
 .form-row {
@@ -210,72 +150,179 @@
   flex: 1;
 }
 
-/* NPC detail */
-.npc-detail-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
+/* Status badges */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 
-.npc-detail-section h3 {
+.status-active {
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
+.status-completed {
+  background: var(--success-light);
+  color: var(--success);
+}
+
+.status-paused {
+  background: rgba(245, 158, 11, 0.1);
+  color: var(--warning);
+}
+
+/* Impact badges */
+.impact-badge {
+  display: inline-flex;
+  padding: 2px 10px;
+  border-radius: 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.impact-high {
+  background: var(--success-light);
+  color: var(--success);
+}
+
+.impact-medium {
+  background: rgba(245, 158, 11, 0.1);
+  color: var(--warning);
+}
+
+.impact-low {
+  background: rgba(100, 116, 139, 0.1);
+  color: var(--text-secondary);
+}
+
+/* Mood badges */
+.mood-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.mood-positive {
+  background: var(--success-light);
+  color: var(--success);
+}
+
+.mood-neutral {
+  background: rgba(245, 158, 11, 0.1);
+  color: var(--warning);
+}
+
+.mood-challenging {
+  background: rgba(220, 38, 38, 0.08);
+  color: var(--danger);
+}
+
+/* Progress bar */
+.progress-bar-container {
+  width: 100%;
+  height: 8px;
+  background: var(--bg-primary);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* Section headers */
+.detail-section {
+  margin-top: 24px;
+}
+
+.detail-section h3 {
   font-size: 1rem;
   margin-bottom: 12px;
   padding-bottom: 6px;
   border-bottom: 1px solid var(--border);
+  color: var(--text-primary);
 }
 
-.detail-field {
-  margin-bottom: 6px;
-  color: var(--text-secondary);
+.highlight-box {
+  background: var(--accent-light);
+  border-left: 3px solid var(--accent);
+  padding: 16px;
+  border-radius: 0 var(--radius) var(--radius) 0;
 }
 
-.detail-field span {
-  color: var(--text-muted);
-  font-family: 'Cinzel', serif;
-  font-size: 0.8rem;
-}
-
-/* Session specific */
-.session-list {
+/* List layout */
+.list-layout {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
-.session-card-header {
+.list-card-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
-.session-number {
-  font-family: 'Cinzel', serif;
+/* SMART goal fields */
+.smart-fields {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.smart-field {
+  padding: 12px 16px;
+  background: var(--bg-primary);
+  border-radius: var(--radius);
+  border-left: 3px solid var(--accent);
+}
+
+.smart-field-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
   color: var(--accent);
-  font-size: 0.85rem;
+  margin-bottom: 4px;
 }
 
-.session-date {
+.smart-field-value {
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+/* Detail field */
+.detail-field {
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.detail-field-label {
   color: var(--text-muted);
-  font-size: 0.85rem;
-}
-
-.session-section {
-  margin-top: 24px;
-}
-
-.session-section h3 {
-  font-size: 1.1rem;
-  margin-bottom: 12px;
-  padding-bottom: 6px;
-  border-bottom: 1px solid var(--border);
-}
-
-.highlight-box {
-  background: rgba(201, 168, 76, 0.05);
-  border-left: 3px solid var(--accent-dim);
-  padding: 16px;
-  border-radius: 0 6px 6px 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 @media (max-width: 600px) {

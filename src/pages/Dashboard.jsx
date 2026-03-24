@@ -1,70 +1,144 @@
+import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { useLocalStorage } from '../hooks/useLocalStorage'
+import { Target, ClipboardList, BookOpen, GraduationCap, FileText, Crosshair, Activity, PenLine } from 'lucide-react'
+import { useAuth } from '../contexts/AuthContext'
+import { useFirestore } from '../hooks/useFirestore'
+import { getCapstone } from '../firebase'
 import './Dashboard.css'
 
 export default function Dashboard() {
-  const [loreEntries] = useLocalStorage('march-lore', [])
-  const [npcs] = useLocalStorage('march-npcs', [])
-  const [sessions] = useLocalStorage('march-sessions', [])
-  const [locations] = useLocalStorage('march-locations', [])
+  const { user, profile } = useAuth()
+  const { data: goals } = useFirestore('goals')
+  const { data: actions } = useFirestore('actions')
+  const { data: reflections } = useFirestore('reflections')
+  const { data: assessments } = useFirestore('assessments')
+  const [capstone, setCapstone] = useState(null)
 
-  const recentSessions = [...sessions].sort((a, b) =>
-    new Date(b.date) - new Date(a.date)
-  ).slice(0, 3)
+  const displayName = profile?.name || user?.displayName || 'Participant'
+  const firstName = displayName.split(' ')[0]
+
+  useEffect(() => {
+    if (user) {
+      getCapstone(user.uid).then(setCapstone)
+    }
+  }, [user])
+
+  const steps = [
+    {
+      label: 'Upload Assessments',
+      description: 'Give your AI coaches context about your leadership style.',
+      icon: FileText,
+      done: assessments.length > 0,
+      link: '/coach'
+    },
+    {
+      label: 'Set Growth Goals',
+      description: 'Define what you want to achieve.',
+      icon: Crosshair,
+      done: goals.length > 0,
+      link: '/goals'
+    },
+    {
+      label: 'Log an Action',
+      description: 'Record your daily leadership actions.',
+      icon: Activity,
+      done: actions.length > 0,
+      link: '/actions'
+    },
+    {
+      label: 'Write a Reflection',
+      description: 'Journal your experiences and learn from them.',
+      icon: PenLine,
+      done: reflections.length > 0,
+      link: '/reflections'
+    }
+  ]
+
+  const completedCount = steps.filter(s => s.done).length
+
+  const recentActions = [...actions].slice(0, 3)
 
   return (
     <div className="dashboard">
       <div className="dashboard-hero">
-        <h1>The March of Venture</h1>
-        <p className="dashboard-tagline">Your campaign world awaits</p>
+        <h1>Welcome to your<br />Leadership Journey, {firstName}</h1>
+        <p className="dashboard-tagline">
+          Translate your assessment insights into actionable SMART goals, and
+          log your progress to build your final Capstone presentation.
+        </p>
+      </div>
+
+      <div className="getting-started">
+        <div className="getting-started-header">
+          <div>
+            <h2>Getting Started Guide</h2>
+            <p>Follow these steps to unlock the full power of your AI coaches.</p>
+          </div>
+          <span className="progress-badge">{completedCount} of {steps.length} Completed</span>
+        </div>
+        <div className="steps-grid">
+          {steps.map((step) => (
+            <Link to={step.link} key={step.label} className="step-card">
+              <div className="step-icon-wrap">
+                <div className={`step-icon ${step.done ? 'step-done' : ''}`}>
+                  <step.icon size={24} />
+                </div>
+                {step.done && (
+                  <div className="step-check">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <circle cx="8" cy="8" r="8" fill="#2563eb"/>
+                      <path d="M5 8l2 2 4-4" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                    </svg>
+                  </div>
+                )}
+                {!step.done && (
+                  <div className="step-check">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <circle cx="8" cy="8" r="7.5" stroke="#d1d5db"/>
+                    </svg>
+                  </div>
+                )}
+              </div>
+              <h3>{step.label}</h3>
+              <p>{step.description}</p>
+            </Link>
+          ))}
+        </div>
       </div>
 
       <div className="stats-grid">
-        <Link to="/lore" className="stat-card">
-          <span className="stat-icon">📜</span>
-          <span className="stat-number">{loreEntries.length}</span>
-          <span className="stat-label">Lore Entries</span>
+        <Link to="/goals" className="stat-card">
+          <div className="stat-icon-wrap"><Target size={22} /></div>
+          <span className="stat-number">{goals.length}</span>
+          <span className="stat-label">Growth Goals</span>
         </Link>
-        <Link to="/npcs" className="stat-card">
-          <span className="stat-icon">👤</span>
-          <span className="stat-number">{npcs.length}</span>
-          <span className="stat-label">NPCs</span>
+        <Link to="/actions" className="stat-card">
+          <div className="stat-icon-wrap"><ClipboardList size={22} /></div>
+          <span className="stat-number">{actions.length}</span>
+          <span className="stat-label">Actions Logged</span>
         </Link>
-        <Link to="/sessions" className="stat-card">
-          <span className="stat-icon">📖</span>
-          <span className="stat-number">{sessions.length}</span>
-          <span className="stat-label">Sessions</span>
+        <Link to="/reflections" className="stat-card">
+          <div className="stat-icon-wrap"><BookOpen size={22} /></div>
+          <span className="stat-number">{reflections.length}</span>
+          <span className="stat-label">Reflections</span>
         </Link>
-        <Link to="/map" className="stat-card">
-          <span className="stat-icon">🗺</span>
-          <span className="stat-number">{locations.length}</span>
-          <span className="stat-label">Locations</span>
+        <Link to="/capstone" className="stat-card">
+          <div className="stat-icon-wrap"><GraduationCap size={22} /></div>
+          <span className="stat-number">{capstone?.sections?.length || 0}</span>
+          <span className="stat-label">Capstone Sections</span>
         </Link>
       </div>
 
-      {recentSessions.length > 0 && (
+      {recentActions.length > 0 && (
         <div className="recent-section">
-          <h2>Recent Sessions</h2>
+          <h2>Recent Actions</h2>
           <div className="recent-list">
-            {recentSessions.map(session => (
-              <Link key={session.id} to={`/sessions/${session.id}`} className="recent-item">
-                <span className="recent-title">{session.title}</span>
-                <span className="recent-date">{session.date}</span>
+            {recentActions.map(action => (
+              <Link key={action.id} to={`/actions/${action.id}`} className="recent-item">
+                <span className="recent-title">{action.title}</span>
+                <span className="recent-date">{action.date}</span>
               </Link>
             ))}
-          </div>
-        </div>
-      )}
-
-      {loreEntries.length === 0 && npcs.length === 0 && sessions.length === 0 && (
-        <div className="getting-started">
-          <h2>Getting Started</h2>
-          <p>Your campaign world is empty. Start building it by adding some content:</p>
-          <div className="start-links">
-            <Link to="/lore" className="start-link">Create your first lore entry</Link>
-            <Link to="/npcs" className="start-link">Add an NPC</Link>
-            <Link to="/sessions" className="start-link">Log a session</Link>
-            <Link to="/map" className="start-link">Pin a location on the map</Link>
           </div>
         </div>
       )}
