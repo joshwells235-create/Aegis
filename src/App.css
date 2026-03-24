@@ -6,8 +6,17 @@
 .main-content {
   flex: 1;
   margin-left: 260px;
-  padding: 40px;
+  padding: 32px 40px;
   max-width: 1200px;
+}
+
+.loading-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  font-size: 1.1rem;
+  color: var(--text-secondary);
 }
 
 @media (max-width: 768px) {

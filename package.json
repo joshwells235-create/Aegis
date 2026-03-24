@@ -1,19 +1,23 @@
 {
-  "name": "aegis",
+  "name": "leadshift-academy",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:api": "node server/api.js",
+    "dev:all": "npm run dev:api & npm run dev",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview"
   },
   "dependencies": {
-    "leaflet": "^1.9.4",
+    "@anthropic-ai/sdk": "^0.39.0",
+    "express": "^4.21.0",
+    "firebase": "^11.0.0",
+    "lucide-react": "^0.460.0",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
-    "react-leaflet": "^5.0.0",
     "react-router-dom": "^7.13.1"
   },
   "devDependencies": {
